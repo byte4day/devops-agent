@@ -21,7 +21,7 @@ The AI assistant performs the code review and minimal repair; the Python package
 
 ## Supported AI coding platforms
 
-The installer copies one canonical skill bundle into each host's discovery path and creates an isolated Python runtime. For project installations, Codex and Antigravity share `.agents/skills/devops/`; Cursor can discover that shared path, so the installer avoids redundant copies.
+The skill follows the open [Agent Skills](https://agentskills.io/) format. The installer copies one canonical skill bundle into each host's discovery path and creates an isolated Python runtime. For project installations, Codex and Antigravity share `.agents/skills/devops/`; Cursor can discover that shared path, so the installer avoids redundant copies. OpenCode can load the same project `.agents/skills/devops/` tree when that CLI supports Agent Skills roots, and it is also a supported `relay` worker.
 
 | Platform | Project path | Global path | Explicit invocation |
 | --- | --- | --- | --- |
@@ -29,8 +29,9 @@ The installer copies one canonical skill bundle into each host's discovery path 
 | Claude Code | `.claude/skills/devops/` | `~/.claude/skills/devops/` | `/devops` followed by a request |
 | Cursor Agent | `.cursor/skills/devops/` or shared `.agents/skills/devops/` | `~/.cursor/skills/devops/` or shared `~/.agents/skills/devops/` | `/devops` in Agent chat |
 | Google Antigravity | `.agents/skills/devops/` | `~/.gemini/config/skills/devops/` | `/devops` in chat where skill slash invocation is available |
+| OpenCode | `.agents/skills/devops/` when supported | follow OpenCode skill roots | natural-language skill match or host skill UI |
 
-These hosts can also select the skill from a natural-language request when its description matches. Slash-command arguments are interpreted by the assistant; they are not an identical native parser in every host. The package's executable interface is `devops-agent --help`. Platform paths and invocation follow the [Codex skill guide](https://learn.chatgpt.com/docs/build-skills), [Claude Code skills](https://code.claude.com/docs/en/skills), [Cursor skills](https://cursor.com/docs/skills), and [Antigravity skills](https://www.antigravity.google/docs/migration/workflows-to-skills/).
+These hosts can also select the skill from a natural-language request when its description matches. Slash-command arguments are interpreted by the assistant; they are not an identical native parser in every host. The package's executable interface is `devops-agent --help`. Platform paths and invocation follow [Agent Skills](https://agentskills.io/), [Claude Code skills](https://code.claude.com/docs/en/skills), [Cursor skills](https://cursor.com/docs/skills), [Codex build skills](https://learn.chatgpt.com/docs/build-skills), and [Antigravity skills](https://www.antigravity.google/docs/migration/workflows-to-skills/). Model pins and progressive-disclosure authoring rules live in [Models and harness](docs/models-and-harness.md).
 
 ## Install
 
@@ -44,7 +45,7 @@ python3 installers/install.py --all --global
 python3 installers/install.py --all --global --doctor
 ```
 
-For one host, replace `--all` with `--platform claude`, `codex`, `cursor`, or `antigravity`. To install only for an application repository, run the installer **from that application's directory**:
+For one installer-managed host, replace `--all` with `--platform claude`, `codex`, `cursor`, or `antigravity`. OpenCode is not a separate `--platform` value; point it at the shared `.agents/skills/devops/` install or use `relay --to opencode`. To install only for an application repository, run the installer **from that application's directory**:
 
 ```bash
 cd /path/to/your-application

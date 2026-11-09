@@ -1,0 +1,8 @@
+interface:
+  display_name: "devops"
+  short_description: "Deploy, diagnose CI, and verify hosting with local DevOps CLIs"
+  brand_color: "#0EA5E9"
+  default_prompt: "Use devops to inspect this project and plan a preview deployment."
+
+policy:
+  allow_implicit_invocation: true

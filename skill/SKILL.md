@@ -1,12 +1,16 @@
 ---
 name: devops
-description: Investigate, plan, deploy, verify, and troubleshoot applications and infrastructure through authenticated local DevOps CLIs. Use for hosting requests, failed deployments, CI/CD issues, domains, logs, reliability audits, and rollback planning.
+description: Investigate, plan, deploy, verify, and troubleshoot apps and infrastructure via authenticated local DevOps CLIs. Use for hosting, failed deploys, CI/CD, domains, logs, audits, and rollbacks.
 license: MIT
 ---
 
 # DevOps Agent
 
 Use the executable at `scripts/devops.py` through Python 3.11+. Resolve the script path relative to this `SKILL.md`; run it from the user's project directory. The installer supplies an isolated runtime. Provider CLIs and credentials are optional. Run `python scripts/devops.py --help` for the live command surface. Never claim a command succeeded without its observed output.
+
+## Models and harness
+
+Prefer the host default or `model: inherit`. Pin specialist aliases (`fable` / `opus` / `sonnet` / `haiku`) or full IDs only when a brief needs them. Prefer same-host Task / Agent over `relay`. Keep `relay` for cross-CLI workers: Claude Code, Codex, Cursor, Antigravity (Gemini CLI), and OpenCode. Packaging follows [Agent Skills](https://agentskills.io/).
 
 ## Route the request
 
@@ -22,7 +26,7 @@ Natural-language requests activate this workflow. Claude Code, Cursor, and Antig
 
 ## Delegate investigation to other agents
 
-`relay` hands a read-only sub-task to another agent CLI running headless: Claude Code, Codex, Cursor, Antigravity (Gemini CLI) or OpenCode. Use it for parallel log or CI triage, a second opinion on a root cause, or provider-docs research while you keep working. The worker's answer is saved to `.devops-agent/relay/<id>/result.md`.
+Prefer native Task / Agent on the same host when the worker can stay in-process. Use `relay` when you need another CLI headless: Claude Code, Codex, Cursor, Antigravity (Gemini CLI), or OpenCode. Typical uses are parallel log or CI triage, a second opinion on a root cause, or provider-docs research while you keep working. The worker's answer is saved to `.devops-agent/relay/<id>/result.md`.
 
 ```bash
 python scripts/devops.py relay harnesses

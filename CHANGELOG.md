@@ -2,6 +2,13 @@
 
 All notable changes to DevOps Agent will be documented here. The project uses semantic versioning for the Python package; provider behavior is also constrained by the installed provider CLI version.
 
+## [0.3.0] - 2026-11-10
+
+- Documented current Claude 5.5 / Fable and GPT-6 family model guidance, Agent Skills packaging, and short-description authoring rules in `docs/models-and-harness.md`.
+- Shortened the skill `description` and added a Models/harness note that prefers `inherit`, keeps `relay` for cross-CLI workers (Claude Code, Codex, Cursor, Antigravity, OpenCode), and links [Agent Skills](https://agentskills.io/).
+- Added optional Codex metadata at `skill/agents/openai.yaml`.
+- Updated README host docs citations (Claude Code, Cursor, Codex, Agent Skills) and mentioned OpenCode.
+
 ## [0.2.0] - 2026-10-22
 
 - Added `devops-agent relay`: delegate read-only investigation (log and CI triage, root-cause second opinions, provider research) to another agent CLI running headless: Claude Code, Codex, Cursor, Antigravity via Gemini CLI, or OpenCode. Results land in `.devops-agent/relay/<id>/result.md`.
