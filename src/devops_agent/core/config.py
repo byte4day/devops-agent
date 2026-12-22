@@ -61,7 +61,9 @@ def load_config(root: Path) -> Config:
     if path.stat().st_size > 65536:
         raise ValueError("devops.yaml exceeds 64 KiB")
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if raw is None:
+            raw = {}
     except yaml.YAMLError as exc:
         raise ValueError(f"Invalid devops.yaml: {getattr(exc, 'problem', None) or type(exc).__name__}") from exc
     if not isinstance(raw, dict):
@@ -91,7 +93,7 @@ def load_config(root: Path) -> Config:
     }
     unknown = set(raw) - allowed
     if unknown:
-        raise ValueError(f"Unknown devops.yaml keys: {', '.join(sorted(unknown))}")
+        raise ValueError(f"Unknown devops.yaml keys: {', '.join(sorted(map(str, unknown)))}")
     for key in (
         "provider",
         "project_name",
@@ -112,16 +114,16 @@ def load_config(root: Path) -> Config:
     environment = raw.get("default_environment", "preview")
     output_dir = raw.get("output_dir")
     if output_dir is not None and (
-        output_dir in {".", "./"} or Path(output_dir).is_absolute() or ".." in Path(output_dir).parts
+        Path(output_dir) == Path(".") or Path(output_dir).is_absolute() or ".." in Path(output_dir).parts
     ):
         raise ValueError("output_dir must be a safe relative directory, not the project root")
-    if environment not in {"preview", "staging", "production"}:
+    if not isinstance(environment, str) or environment not in {"preview", "staging", "production"}:
         raise ValueError("default_environment must be preview, staging, or production")
     targets = raw.get("allowed_targets", ["preview", "staging", "production"])
     if (
         not isinstance(targets, list)
         or not targets
-        or any(t not in {"preview", "staging", "production"} for t in targets)
+        or any(not isinstance(t, str) or t not in {"preview", "staging", "production"} for t in targets)
     ):
         raise ValueError("allowed_targets must be a nonempty list of valid environments")
     urls = raw.get("health_urls", [])
