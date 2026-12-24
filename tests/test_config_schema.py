@@ -11,7 +11,7 @@ def test_documented_schema_covers_every_runtime_config_key() -> None:
     schema_path = Path(__file__).resolve().parents[1] / "schemas/devops.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     assert set(schema["properties"]) == {item.name for item in fields(Config)}
-    assert schema["$id"].endswith("byte4day/devops-agent/main/schemas/devops.schema.json")
+    assert schema["$id"].endswith("numancli/devops-agent/main/schemas/devops.schema.json")
 
 
 def test_invalid_yaml_values_are_configuration_errors(tmp_path: Path) -> None:

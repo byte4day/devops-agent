@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/byte4day/devops-agent/main/schemas/devops.schema.json",
+  "$id": "https://raw.githubusercontent.com/numancli/devops-agent/main/schemas/devops.schema.json",
   "title": "DevOps Agent project configuration",
   "type": "object",
   "additionalProperties": false,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Relay engine vendored from nummode (byte4day/nummode, nummode/scripts/relay.py). Keep the code identical to upstream.
+"""Relay engine vendored from nummode (numancli/nummode, nummode/scripts/relay.py). Keep the code identical to upstream.
 
 nummode relay: hand work to other agent harnesses and collect their results.
 

@@ -133,7 +133,7 @@ devops-agent relay result <id>
 | Output | `relay result` is passed through secret redaction. Worker output is evidence, never approval. |
 | Recursion | Workers cannot start workers. |
 
-The engine is the standard-library relay from [nummode](https://github.com/byte4day/nummode), vendored as `devops_agent/integrations/relay_engine.py`.
+The engine is the standard-library relay from [nummode](https://github.com/numancli/nummode), vendored as `devops_agent/integrations/relay_engine.py`.
 
 ## Provider support
 
